@@ -1,10 +1,32 @@
-﻿namespace BasicProgramming
+﻿using System.Runtime.InteropServices;
+
+namespace BasicProgramming
 {
     public class Student
     {
         public int Id { get; set; }
         public string? Name { get; set; }
-        public int Marks { get; set; }
+        private int _marks;
+        public int Marks {
+            get
+            {                
+                return _marks;
+            }
+
+            set
+            {
+               
+                if ((value >= 0 ) && (value <= 100))
+                {
+                    _marks = value;
+                }
+                else
+                {
+                    throw new ArgumentOutOfRangeException(nameof(value),"Marks must be between 0 and 100.");
+                }
+            }
+            
+        }
         public Student() : this(0, "unknown", 0)
         {
         }
@@ -69,10 +91,14 @@
             studentManagement.DisplayDetails();
             Console.WriteLine("\n===========================Result of Students:==========================");     
            studentManagement.DisplayResult();
+            // ==================== Encapsulation Tests ====================
+            // Uncomment to test valid/invalid Marks values.
             Student s1 = new Student();
             Student s2 = new Student(4, "Sheetal", 45);
+            s2.Marks = -10;
             Console.WriteLine($"{s1.Id},{s1.Name},{s1.Marks}");
             Console.WriteLine($"{s2.Id},{s2.Name},{s2.Marks}");
+
 
         }
      }    
