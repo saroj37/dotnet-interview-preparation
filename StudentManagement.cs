@@ -1,11 +1,13 @@
-﻿using System.Runtime.InteropServices;
-
-namespace BasicProgramming
-{
-    public class Student
-    {
+﻿    public class Person{
         public int Id { get; set; }
         public string? Name { get; set; }
+    public virtual void Display()
+    {
+        Console.WriteLine("I am person");
+    }
+    }
+    public class Student:Person
+    {
         private int _marks;
         public int Marks {
             get
@@ -36,7 +38,11 @@ namespace BasicProgramming
             Name= name;
             Marks = marks;
         }
+    public override void Display()
+    {
+        Console.WriteLine("I am student");
     }
+}
     public class StudentManagement
     {
         private Student[] _students;
@@ -55,7 +61,8 @@ namespace BasicProgramming
             }
             
         }
-        public void DisplayResult()
+   
+    public void DisplayResult()
         {
             foreach (var item in _students)
             {
@@ -95,14 +102,25 @@ namespace BasicProgramming
             // Uncomment to test valid/invalid Marks values.
             Student s1 = new Student();
             Student s2 = new Student(4, "Sheetal", 45);
-            s2.Marks = -10;
+           // s2.Marks = -10;
             Console.WriteLine($"{s1.Id},{s1.Name},{s1.Marks}");
             Console.WriteLine($"{s2.Id},{s2.Name},{s2.Marks}");
 
+        Person person = new Student();
+        Student student=(Student) person;
+        person.Id = 5;
+        person.Name = "Rahul";  
+        student.Marks = 88;
+        person.Display();
+        Student student1 = new Student();
+        student1.Display();
 
-        }
+
+
+
+    }
      }    
-}
+
 
     
 
